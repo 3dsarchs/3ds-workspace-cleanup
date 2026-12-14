@@ -17,7 +17,7 @@ CRCCheck force
 !define KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\3DSWorkspaceCleanup"
 !define LINK "$SMPROGRAMS\${APP}.lnk"
 Name "${APP} ${VERSION}"
-OutFile "../dist/3DS-Workspace-Cleanup-Setup-x64.exe"
+OutFile "${WC_SETUP}"
 InstallDir "${DIR}"
 BrandingText "3DS Architects  |  ${VERSION}"
 VIProductVersion "0.2.0.1"
@@ -92,7 +92,7 @@ Section "${APP}"
   SetOutPath "$INSTDIR"
   IfErrors failed
   SetOverwrite off
-  File "../dist/${EXE}"
+  File "/oname=${EXE}" "${WC_PAYLOAD}"
   IfErrors failed
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   IfErrors rollback

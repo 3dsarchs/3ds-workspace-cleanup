@@ -80,7 +80,11 @@ def build() -> None:
             "-luuid", "-lgdi32", "-luser32", "-ladvapi32", "-o", APP)
     verify_pe(APP)
     flag = "/" if os.name == "nt" else "-"
-    run(nsis, flag+"V2", flag+"WX", flag+"INPUTCHARSET", "UTF8", "installer/setup.nsi")
+    # NSIS File on Windows cannot reliably split forward-slash paths.
+    # Supply native absolute paths, each as a single argument (including spaces).
+    run(nsis, flag+"V2", flag+"WX", flag+"INPUTCHARSET", "UTF8", flag+"NOCD",
+        flag+f"DWC_PAYLOAD={APP}", flag+f"DWC_SETUP={SETUP}",
+        ROOT / "installer" / "setup.nsi")
     verify_pe(SETUP)
     checks = "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n"
                      for p in (APP, SETUP))
