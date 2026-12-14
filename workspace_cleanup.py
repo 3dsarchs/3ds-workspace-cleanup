@@ -47,7 +47,9 @@ def inventory(root):
                     p = Path(entry.path)
                     rel = p.relative_to(root).as_posix()
                     try:
-                        info = entry.stat(follow_symlinks=False)
+                        # Windows DirEntry.stat omits the volume, file ID and link count.
+                        # Keep the full identity check without following links or junctions.
+                        info = p.lstat() if os.name == "nt" else entry.stat(follow_symlinks=False)
                     except OSError as exc:
                         errors.append({"path": rel, "reason": type(exc).__name__})
                         continue
