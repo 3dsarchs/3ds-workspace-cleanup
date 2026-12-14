@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+antes.json
+despues.json
+
+/dist/
