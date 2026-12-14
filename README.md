@@ -7,7 +7,7 @@ Local, read-only reporting for development, design, media and other workspaces. 
 
 ## Vista previa para Windows / Windows preview
 
-- **C/Win32 (0.2.0-alpha.1):** interfaz local para detectar duplicados exactos y temporales candidatos. Compilada para x64; ejecución e instalación en Windows aún pendientes de validar.
+- **C/Win32 (0.2.0-alpha.1):** interfaz local para detectar duplicados exactos y temporales candidatos. Compilación, análisis con datos ficticios, instalación y desinstalación verificados en [GitHub Actions para Windows x64](https://github.com/3dsarchs/3ds-workspace-cleanup/actions/runs/49201961543). Esta vista previa no envía archivos a la Papelera.
 - **Python (0.1):** prototipo de auditoría de solo lectura, con historial de tamaños y comparación entre mediciones. El ejemplo rápido de abajo corresponde a este prototipo.
 
 Este repositorio comparte el código; no distribuye el instalador aún. La selección manual de carpetas y archivos y el envío a la Papelera, sin borrado permanente, están en el [plan de la próxima entrega](NEXT_PREVIEW_ES.md). Para compilar la vista previa nativa, ver [BUILD.md](BUILD.md).
